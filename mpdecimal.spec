@@ -1,15 +1,14 @@
 Summary:	Fast arbitrary precision correctly-rounded decimal floating point arithmetic
 Summary(pl.UTF-8):	Szybka arytmetyka zmiennoprzecinkowa dowolnej precyzji z właściwym zaokrąglaniem
 Name:		mpdecimal
-Version:	2.5.0
-Release:	2
+Version:	2.5.1
+Release:	1
 License:	BSD
 Group:		Libraries
 #Source0Download: http://www.bytereef.org/mpdecimal/download.html
-Source0:	http://www.bytereef.org/software/mpdecimal/releases/%{name}-%{version}.tar.gz
-# Source0-md5:	3cacb882f59f795f4ed6822d80bd2f7d
-Patch0:		build.patch
-URL:		http://www.bytereef.org/mpdecimal/
+Source0:	https://www.bytereef.org/software/mpdecimal/releases/%{name}-%{version}.tar.gz
+# Source0-md5:	18599e4ffcfe8cd93e0efa8f14f027eb
+URL:		https://www.bytereef.org/mpdecimal/
 BuildRequires:	libstdc++-devel
 BuildRequires:	rpmbuild(macros) >= 1.745
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
@@ -104,7 +103,6 @@ Dokumentacja API biblioteki libmpdec.
 
 %prep
 %setup -q
-%patch -P0 -p1
 
 %build
 %configure
@@ -135,7 +133,7 @@ rm -rf $RPM_BUILD_ROOT
 %defattr(644,root,root,755)
 %doc CHANGELOG.txt LICENSE.txt README.txt
 %attr(755,root,root) %{_libdir}/libmpdec.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libmpdec.so.2
+%attr(755,root,root) %ghost %{_libdir}/libmpdec.so.3
 
 %files devel
 %defattr(644,root,root,755)
@@ -149,7 +147,7 @@ rm -rf $RPM_BUILD_ROOT
 %files c++
 %defattr(644,root,root,755)
 %attr(755,root,root) %{_libdir}/libmpdec++.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libmpdec++.so.2
+%attr(755,root,root) %ghost %{_libdir}/libmpdec++.so.3
 
 %files c++-devel
 %defattr(644,root,root,755)
