@@ -2,14 +2,18 @@ Summary:	Fast arbitrary precision correctly-rounded decimal floating point arith
 Summary(pl.UTF-8):	Szybka arytmetyka zmiennoprzecinkowa dowolnej precyzji z właściwym zaokrąglaniem
 Name:		mpdecimal
 Version:	4.0.1
-Release:	1
+Release:	2
 License:	BSD
 Group:		Libraries
 #Source0Download: http://www.bytereef.org/mpdecimal/download.html
 Source0:	https://www.bytereef.org/software/mpdecimal/releases/%{name}-%{version}.tar.gz
 # Source0-md5:	3d4412579b1edc1047efab151889cca9
+%define	doc_ver	4.0.0
+Source1:	https://www.bytereef.org/software/mpdecimal/releases/%{name}-doc-%{doc_ver}.tar.gz
+# Source1-md5:	790eb169e835b4c1840e307122edfc11
 URL:		https://www.bytereef.org/mpdecimal/
 BuildRequires:	libstdc++-devel
+BuildRequires:	rpm-build >= 4.6
 BuildRequires:	rpmbuild(macros) >= 1.745
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
@@ -102,7 +106,10 @@ API documentation for libmpdec library.
 Dokumentacja API biblioteki libmpdec.
 
 %prep
-%setup -q
+%setup -q -a1
+
+# drop Sphinx inventories
+%{__rm} mpdecimal-doc-%{doc_ver}/libmpdec*/objects.inv
 
 %build
 %configure
@@ -115,10 +122,8 @@ rm -rf $RPM_BUILD_ROOT
 %{__make} install \
 	DESTDIR=$RPM_BUILD_ROOT
 
-# packaged as %doc
+# just COPYRIGHT.txt packaged as %doc
 %{__rm} -r $RPM_BUILD_ROOT%{_docdir}/mpdecimal
-
-#ln -sf $(basename $RPM_BUILD_ROOT%{_libdir}/libmpdec.so.*.*) $RPM_BUILD_ROOT%{_libdir}/libmpdec.so
 
 %clean
 rm -rf $RPM_BUILD_ROOT
@@ -132,7 +137,7 @@ rm -rf $RPM_BUILD_ROOT
 %files
 %defattr(644,root,root,755)
 %doc CHANGELOG.txt COPYRIGHT.txt README.txt
-%attr(755,root,root) %{_libdir}/libmpdec.so.*.*.*
+%{_libdir}/libmpdec.so.*.*.*
 %ghost %{_libdir}/libmpdec.so.4
 
 %files devel
@@ -149,7 +154,7 @@ rm -rf $RPM_BUILD_ROOT
 
 %files c++
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libmpdec++.so.*.*.*
+%{_libdir}/libmpdec++.so.*.*.*
 %ghost %{_libdir}/libmpdec++.so.4
 
 %files c++-devel
@@ -165,4 +170,4 @@ rm -rf $RPM_BUILD_ROOT
 
 %files apidocs
 %defattr(644,root,root,755)
-%doc doc/*
+%doc mpdecimal-doc-%{doc_ver}/{libmpdec,libmpdec++}
