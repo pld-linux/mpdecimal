@@ -33,7 +33,7 @@ Arithmetic.
 Summary:	Header files for libmpdec library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki libmpdec
 Group:		Development/Libraries
-Requires:	%{name} = %{version}-%{release}
+Requires:	%{name}%{?_isa} = %{version}-%{release}
 
 %description devel
 Header files for libmpdec library.
@@ -45,7 +45,7 @@ Pliki nagłówkowe biblioteki libmpdec.
 Summary:	Static libmpdec library
 Summary(pl.UTF-8):	Statyczna biblioteka libmpdec
 Group:		Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
 
 %description static
 Static libmpdec library.
@@ -57,7 +57,7 @@ Statyczna biblioteka libmpdec.
 Summary:	C++ interface to mpdec library
 Summary(pl.UTF-8):	Intefejs C++ do biblioteki C++
 Group:		Libraries
-Requires:	%{name} = %{version}-%{release}
+Requires:	%{name}%{?_isa} = %{version}-%{release}
 
 %description c++
 C++ interface to mpcdec fast arbitrary precision correctly-rounded
@@ -71,9 +71,9 @@ zmiennoprzecinkowej dowolnej precyzji z właściwym zaokrąglaniem.
 Summary:	Header file for libmpdec++ library
 Summary(pl.UTF-8):	Plik nagłówkowy biblioteki libmpdec++
 Group:		Development/Libraries
-Requires:	%{name}-c++ = %{version}-%{release}
-Requires:	%{name}-devel = %{version}-%{release}
-Requires:	libstdc++-devel
+Requires:	%{name}-c++%{?_isa} = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
+Requires:	libstdc++-devel%{?_isa}
 
 %description c++-devel
 Header file for libmpdec++ library.
@@ -85,7 +85,7 @@ Plik nagłówkowy biblioteki libmpdec++.
 Summary:	Static libmpdec++ library
 Summary(pl.UTF-8):	Statyczna biblioteka libmpdec++
 Group:		Development/Libraries
-Requires:	%{name}-c++-devel = %{version}-%{release}
+Requires:	%{name}-c++-devel%{?_isa} = %{version}-%{release}
 
 %description c++-static
 Static libmpdec++ library.
